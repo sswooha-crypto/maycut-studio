@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sswooha-crypto.github.io/maycut-studio/sitemap.xml
