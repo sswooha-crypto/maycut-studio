@@ -566,7 +566,7 @@
         <a href="#pricing">요금·무료체험</a>
         <a href="#apply">접수하기</a>
       </nav>
-      <a class="btn btn-kakao btn-sm" href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">카톡 1:1 상담</a>
+      <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
     </div>
   </header>
 
@@ -580,7 +580,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#apply">30초 제작·무료체험 신청</a>
-          <a class="btn btn-kakao" href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">카카오톡 1:1 바로 상담</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 바로 상담</a>
         </div>
       </div>
     </section>
@@ -592,8 +592,8 @@
           <div class="metric-label">플랫폼 견적·중개 수수료</div>
         </div>
         <div>
-          <div class="metric-val">48시간</div>
-          <div class="metric-label">100% 온라인 원격 완성 납품</div>
+          <div class="metric-val">평균 48시간</div>
+          <div class="metric-label">시안 기준 · 100% 온라인 원격 납품</div>
         </div>
         <div>
           <div class="metric-val">1회 무료</div>
@@ -667,7 +667,7 @@
           <p>가상 시안이 아닌, 현재 유튜브와 웹에서 실제로 돌아가고 있는 제작물입니다.</p>
         </div>
         <div class="pf-grid">
-          <a class="pf-card" href="https://www.youtube.com/watch?v=H_xVmsK5JVw" target="_blank" rel="noopener">
+          <a class="pf-card" href="https://www.youtube.com/watch?v=H_xVmsK5JVw" target="_blank" rel="noopener noreferrer">
             <div class="pf-thumb"><img src="./assets/pf_memory.jpg" alt="옛 사진 3장 기억복원 다시그날" /></div>
             <div class="pf-body">
               <div class="pf-tag">추억·기념일 복원 · 다시그날</div>
@@ -677,7 +677,7 @@
             </div>
           </a>
 
-          <a class="pf-card" href="https://www.youtube.com/watch?v=xnlMdBRwpRQ" target="_blank" rel="noopener">
+          <a class="pf-card" href="https://www.youtube.com/watch?v=xnlMdBRwpRQ" target="_blank" rel="noopener noreferrer">
             <div class="pf-thumb"><img src="./assets/pf_dooyoung.jpg" alt="수영 두영국밥 15초 시네마 릴스 제작 검증" /></div>
             <div class="pf-body">
               <div class="pf-tag">가게·브랜드 홍보 · 15초 릴스 CF</div>
@@ -687,7 +687,7 @@
             </div>
           </a>
 
-          <a class="pf-card" href="https://www.youtube.com/shorts/pBPeSlafvng" target="_blank" rel="noopener">
+          <a class="pf-card" href="https://www.youtube.com/shorts/pBPeSlafvng" target="_blank" rel="noopener noreferrer">
             <div class="pf-thumb"><img src="./assets/pf_americano.jpg" alt="메이컷 스튜디오 3가지 연출 쇼케이스" /></div>
             <div class="pf-body">
               <div class="pf-tag">유튜브·쇼츠 연출 쇼케이스</div>
@@ -697,7 +697,7 @@
             </div>
           </a>
 
-          <a class="pf-card" href="https://sswooha-crypto.github.io/sashmaster-busan/" target="_blank" rel="noopener">
+          <a class="pf-card" href="https://sswooha-crypto.github.io/sashmaster-busan/" target="_blank" rel="noopener noreferrer">
             <div class="pf-thumb"><img src="./assets/pf_sashweb.jpg" alt="모바일 원페이지 및 10초 예상견적 허브" /></div>
             <div class="pf-body">
               <div class="pf-tag">모바일 미니홈피 · 자동견적 시스템</div>
@@ -806,7 +806,7 @@
 
             <div class="field">
               <label class="field-label" for="referenceLink">5. 참고 링크 (선택 — 매장 플레이스, 인스타그램, 유튜브 등)</label>
-              <input class="input" id="referenceLink" name="reference_link" type="url" placeholder="https://..." />
+              <input class="input" id="referenceLink" name="reference_link" type="text" placeholder="https://... 또는 instagram.com/..." />
             </div>
 
             <div class="field">
@@ -817,35 +817,42 @@
             <div class="field">
               <label class="consent-row" for="portfolioConsent">
                 <input id="portfolioConsent" name="portfolio_consent" type="checkbox" checked />
-                <span><strong>[무료 체험 신청 시 필수]</strong> 완성된 결과물을 메이컷 스튜디오 유튜브·포트폴리오에 공개하는 것에 동의하며, 수령 후 본인 SNS·블로그·플레이스 등에 1회 공유하겠습니다.</span>
+                <span><strong id="portfolioConsentTag">[무료 체험 신청 시 필수]</strong> 완성된 결과물을 메이컷 스튜디오 유튜브·포트폴리오에 공개하는 것에 동의하며, 수령 후 본인 SNS·블로그·플레이스 등에 1회 공유하겠습니다.</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label class="consent-row" for="privacyConsent">
+                <input id="privacyConsent" name="privacy_consent" type="checkbox" required />
+                <span><strong>[필수]</strong> 상담·제작 회신을 위한 개인정보(성함·연락처·문의내용) 수집·이용에 동의합니다. 수집된 정보는 상담 및 제작 완료 후 지체 없이 파기하며 제3자에게 제공하지 않습니다.</span>
               </label>
             </div>
 
             <div class="form-actions">
               <button class="btn btn-primary" id="submitBtn" type="submit">신청서 바로 보내기</button>
-              <a class="btn btn-kakao" href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">글 쓰기 번거로우면 카톡 1:1로 바로 물어보기</a>
+              <a class="btn btn-kakao" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">글 쓰기 번거로우면 카톡 1:1로 바로 물어보기</a>
             </div>
           </form>
 
           <div class="success-box" id="successBox">
             <h3>신청이 정상적으로 접수되었습니다</h3>
             <p id="successMeta">보내주신 내용 확인 후 빠르게 회신드리겠습니다.<br />이미 준비된 사진이 있으시면 아래 카카오톡 1:1 채팅으로 바로 보내주시면 더 빨리 시작할 수 있습니다.</p>
-            <a class="btn btn-kakao" href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">카카오톡 1:1 채팅으로 사진 바로 보내기 ↗</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 채팅으로 사진 바로 보내기 ↗</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="btn btn-kakao floating-kakao" href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">카톡 1:1 상담</a>
+  <a class="btn btn-kakao floating-kakao" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
 
   <footer>
     <div class="wrap footer-inner">
-      <div>메이컷 스튜디오 (MayCut Studio) · 100% 원격 영상·추억복원·미니홈피 직거래 제작</div>
+      <div>메이컷 스튜디오 (MayCut Studio) · 100% 원격 영상·추억복원·미니홈피 직거래 제작 · 접수 정보는 상담 목적 외 사용하지 않습니다</div>
       <div class="footer-links">
-        <a href="https://www.youtube.com/@MayCutStudio" target="_blank" rel="noopener">유튜브 @MayCutStudio</a>
-        <a href="http://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener">카카오톡 1:1 채팅</a>
-        <a href="https://blog.naver.com/e7visacenter" target="_blank" rel="noopener">공식 블로그</a>
+        <a href="https://www.youtube.com/@MayCutStudio" target="_blank" rel="noopener noreferrer">유튜브 @MayCutStudio</a>
+        <a href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 채팅</a>
+        <a href="https://blog.naver.com/e7visacenter" target="_blank" rel="noopener noreferrer">공식 블로그</a>
       </div>
     </div>
   </footer>
@@ -860,6 +867,20 @@
         const radio = document.querySelector(`input[name="category"][value="${cat}"]`);
         if (radio) radio.checked = true;
         document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const portfolioConsentEl = document.getElementById("portfolioConsent");
+    const portfolioConsentTag = document.getElementById("portfolioConsentTag");
+    document.querySelectorAll('input[name="track_type"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (radio.value.includes("비공개") || radio.value.includes("유료")) {
+          portfolioConsentEl.checked = false;
+          portfolioConsentTag.textContent = "[선택 — 비공개 유료 제작 시 체크 불필요]";
+        } else {
+          portfolioConsentEl.checked = true;
+          portfolioConsentTag.textContent = "[무료 체험 신청 시 필수]";
+        }
       });
     });
 
@@ -879,7 +900,8 @@
       const contact = String(fd.get("contact") || "").trim();
       const referenceLink = String(fd.get("reference_link") || "").trim();
       const projectBrief = String(fd.get("project_brief") || "").trim();
-      const consent = document.getElementById("portfolioConsent").checked;
+      const consent = portfolioConsentEl.checked;
+      const privacyConsent = document.getElementById("privacyConsent").checked;
 
       if (!clientName || contact.length < 3 || projectBrief.length < 2) {
         alert("성함(업체명), 연락처, 원하시는 내용을 입력해 주세요.");
@@ -887,6 +909,10 @@
       }
       if (trackType.includes("무료") && !consent) {
         alert("무료 15초 체험은 완성본 유튜브·포트폴리오 공개 동의가 필수입니다.");
+        return;
+      }
+      if (!privacyConsent) {
+        alert("개인정보 수집·이용에 동의해 주세요.");
         return;
       }
 
@@ -920,7 +946,13 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
 
         form.style.display = "none";
-        successMeta.innerHTML = `<strong>[${category} · ${trackType}]</strong> 접수가 완료되었습니다.<br />사진이나 참고 자료를 바로 보내시려면 아래 카카오톡 1:1 채팅을 눌러주세요.`;
+        successMeta.textContent = "";
+        const strongEl = document.createElement("strong");
+        strongEl.textContent = `[${category} · ${trackType}]`;
+        successMeta.appendChild(strongEl);
+        successMeta.appendChild(document.createTextNode(" 접수가 완료되었습니다."));
+        successMeta.appendChild(document.createElement("br"));
+        successMeta.appendChild(document.createTextNode("사진이나 참고 자료를 바로 보내시려면 아래 카카오톡 1:1 채팅을 눌러주세요."));
         successBox.classList.add("active");
       } catch (err) {
         alert("잠시 연결이 원활하지 않습니다. 카카오톡 1:1 상담으로 바로 연락 주시면 즉시 도와드리겠습니다.");
