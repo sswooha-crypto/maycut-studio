@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메이컷 PRO v2.0 | 편집 몰라도 가게 사진만으로 끝내는 매장 릴스 제작 프로그램</title>
+  <meta name="description" content="가게 사진과 짧은 소개만 넣으면 대본·성우·자막·전용 썸네일·모바일 예약페이지까지 내 PC에서 한 번에 완성되는 월 구독료 없는 릴스 제작 프로그램." />
+  <meta property="og:title" content="메이컷 PRO v2.0 | 가게 사진만으로 끝내는 매장 릴스 제작 프로그램" />
+  <meta property="og:description" content="월 구독료 없는 1회 결제 영구 소장 · 대본·성우·자막·전용 썸네일·예약페이지 동시 완성" />
+  <meta property="og:image" content="https://sswooha-crypto.github.io/maycut-studio/assets/pro_step3.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      /* Stripe DESIGN.md tokens */
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --primary-soft: #eef0ff;
+      --brand-dark: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-mute: #64748d;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --canvas-warm: #fffaf2;
+      --hairline: #e3e8ee;
+      --ok: #0e9f6e;
+      --ok-bg: #ecfdf5;
+      --shadow-card: 0 10px 30px rgba(13, 37, 61, 0.06), 0 1px 3px rgba(13, 37, 61, 0.04);
+      --shadow-lg: 0 24px 56px rgba(13, 37, 61, 0.12), 0 4px 12px rgba(13, 37, 61, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex: 0 0 auto;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .15s, background .15s, box-shadow .15s, border-color .15s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 8px 20px rgba(83, 58, 253, 0.24);
+    }
+    .btn-primary:hover { background: var(--primary-deep); }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #163656; }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+    .btn-outline:hover { border-color: #c2cedb; background: var(--canvas-soft); }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 84px;
+      background:
+        radial-gradient(900px 420px at 85% 0%, rgba(83, 58, 253, 0.08), transparent 65%),
+        radial-gradient(640px 360px at 10% 10%, rgba(14, 159, 110, 0.06), transparent 60%),
+        var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: clamp(32px, 4.3vw, 48px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .try-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-mute);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .try-link:hover { color: var(--primary); text-decoration: underline; }
+
+    .hero-proof-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+    .proof-item strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .proof-item span {
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    /* Hero Demo Showcase */
+    .demo-shell {
+      background: var(--canvas-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1fr 0.78fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .demo-phone {
+      background: #0b0f17;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(13, 37, 61, 0.22);
+    }
+    .demo-phone video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+    .demo-meta-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .demo-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .demo-meta-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .demo-meta-card p {
+      font-size: 13.5px;
+      color: var(--ink-mute);
+      line-height: 1.55;
+    }
+    .demo-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .demo-check-list li::before {
+      content: "✓";
+      color: var(--ok);
+      font-weight: 800;
+      margin-right: 7px;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .bg-soft { background: var(--canvas-soft); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .sec-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .sec-sub {
+      font-size: 16px;
+      color: var(--ink-mute);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+    thead th {
+      background: var(--canvas-soft);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+    thead th.col-pro {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    td.col-pro {
+      background: rgba(83, 58, 253, 0.03);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .td-muted { color: var(--ink-mute); }
+
+    /* Step Showcase Cards */
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 0.9fr 1.35fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .step-card p {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+    .step-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink-mute);
+    }
+    .step-bullets li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 8px;
+    }
+    .step-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 26px rgba(13, 37, 61, 0.09);
+      display: block;
+    }
+    .step-pair {
+      display: grid;
+      grid-template-columns: 1.65fr 0.65fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* Guarantee & Transparency */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .trust-card {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .trust-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      margin-bottom: 12px;
+    }
+    .trust-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    .trust-card p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Pricing */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 20px 44px rgba(83, 58, 253, 0.14);
+      position: relative;
+    }
+    .pop-pill {
+      position: absolute;
+      top: -13px;
+      left: 24px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .tier-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-mute);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tier-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .tier-price {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .tier-note {
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: 18px;
+    }
+    .tier-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+    .tier-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 8px;
+    }
+    .tier-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+    .faq-item h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .faq-item p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 24px;
+      padding: 52px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .bottom-cta h2 { color: #fff; margin-bottom: 8px; }
+    .bottom-cta p { color: rgba(255,255,255,0.76); font-size: 15.5px; }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--ink-mute);
+      font-size: 13.5px;
+      border-top: 1px solid var(--hairline);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--ink-secondary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .step-card, .trust-grid, .price-grid, .faq-list { grid-template-columns: 1fr; }
+      .demo-shell { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 60px; }
+      section { padding: 60px 0; }
+      .bottom-cta { padding: 36px 24px; }
+    }
+    @media (max-width: 480px) {
+      .brand-tag { display: none; }
+      .hero-proof-bar { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">M</span>
+        <span>메이컷 스튜디오</span>
+        <span class="brand-tag">PRO v2.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#compare">기존 툴과 차이</a>
+        <a href="#screens">실제 작동 화면</a>
+        <a href="#guarantee">환불·AI 키 안내</a>
+        <a href="#pricing">가격 안내</a>
+        <a href="../index.html">제작 대행 보기</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="#pricing">구매 안내 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">MAC · WINDOWS PC 설치형 · 월 구독료 없음</div>
+          <h1>편집 몰라도 가게 사진만으로 끝내는 매장 릴스 제작 프로그램</h1>
+          <p class="hero-lead">
+            매장 사진과 한두 줄 소개만 넣으면 대본·성우·자막·전용 썸네일·네이버 예약 연결 페이지까지 내 컴퓨터에서 한 번에 완성됩니다.
+            매달 빠져나가는 구독료 없이 한 번 결제하고 가게 홍보에 계속 쓰세요.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽 안전결제로 시작하기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/gTWEa" target="_blank" rel="noopener">래피드에서 바로 받기</a>
+          </div>
+          <a class="try-link" href="https://sswooha-crypto.github.io/maycut-mobile/" target="_blank" rel="noopener">
+            결제 전 스마트폰에서 먼저 무료로 눌러보기 →
+          </a>
+
+          <div class="hero-proof-bar">
+            <div class="proof-item">
+              <strong>월 구독료 0원</strong>
+              <span>1회 결제 후 영구 사용</span>
+            </div>
+            <div class="proof-item">
+              <strong>영상 + 썸네일 + 예약웹</strong>
+              <span>클릭 한 번에 동시 완성</span>
+            </div>
+            <div class="proof-item">
+              <strong>실행 불가 시 전액 환불</strong>
+              <span>원격 첫 세팅 지원 포함</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-phone">
+            <video controls playsinline muted loop autoplay poster="../assets/pro_demo_thumb.jpg">
+              <source src="../assets/pro_demo_reel_web.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="demo-meta-card">
+            <span class="demo-badge">실제 프로그램 출력본</span>
+            <h3>사진 두 장 넣고 바로 뽑은 치킨집 홍보 릴스</h3>
+            <p>별도 편집 프로그램 없이 메이컷 PRO v2.0 안에서 사진 첨부부터 완성까지 바로 저장된 실제 결과물입니다.</p>
+            <ul class="demo-check-list">
+              <li>세로 1080p MP4 영상</li>
+              <li>릴스·유튜브 전용 썸네일</li>
+              <li>제목·설명·고정댓글 자동 작성</li>
+              <li>네이버 예약 연결 모바일 페이지</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="compare" class="bg-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">왜 별도 프로그램을 쓸까요</div>
+          <h2>직접 편집하는 시간과 매달 나가는 구독료를 함께 줄입니다</h2>
+          <p class="sec-sub">자막 맞추고 썸네일 따로 만들고 예약 링크까지 따로 정리하던 반복 작업을 한 화면에 묶었습니다.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th>일반 편집 앱 (캡컷 · 브루)</th>
+                <th>외주 영상 제작 대행</th>
+                <th class="col-pro">메이컷 PRO v2.0 (PC 설치형)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>비용 구조</strong></td>
+                <td class="td-muted">매달 구독료 반복 결제</td>
+                <td class="td-muted">영상 편당 15만~50만 원</td>
+                <td class="col-pro">1회 결제 영구 소장 (월 구독료 없음)</td>
+              </tr>
+              <tr>
+                <td><strong>대본 · 첫 문장 기획</strong></td>
+                <td class="td-muted">직접 고민해서 작성</td>
+                <td class="td-muted">상담 후 며칠 대기</td>
+                <td class="col-pro">가게 소개만 적으면 첫 문장 3안 자동 제안</td>
+              </tr>
+              <tr>
+                <td><strong>성우 · 자막 · 음량</strong></td>
+                <td class="td-muted">트랙별 수동 배치·싱크 조절</td>
+                <td class="td-muted">수정 시 추가 비용 발생</td>
+                <td class="col-pro">성우 미리듣기 후 자막·음량 자동 보정</td>
+              </tr>
+              <tr>
+                <td><strong>전용 썸네일 &amp; 업로드 문구</strong></td>
+                <td class="td-muted">미리캔버스 등에서 따로 제작</td>
+                <td class="td-muted">별도 옵션 비용</td>
+                <td class="col-pro">영상과 함께 JPG 썸네일·제목·설명 동시 저장</td>
+              </tr>
+              <tr>
+                <td><strong>예약·상담 모바일 페이지</strong></td>
+                <td class="td-muted">지원 안 함</td>
+                <td class="td-muted">별도 홈페이지 비용 발생</td>
+                <td class="col-pro">네이버 예약·카톡 연결 페이지 함께 자동 생성</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL SCREENS -->
+    <section id="screens">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">실제 프로그램 화면 그대로</div>
+          <h2>어려운 타임라인 없이 세 단계로 끝납니다</h2>
+          <p class="sec-sub">구매 후 열게 될 실제 화면을 그대로 캡처했습니다. 전문 편집 용어를 빼고 한글 안내대로 따라 누르면 완성됩니다.</p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <div>
+              <span class="step-num">1단계 · 내용 입력</span>
+              <h3>사진 올리고 가게 소개 한두 줄 적기</h3>
+              <p>매장 홍보 릴스, 웹툰+실사 반전, 숫자·가격 비교 쇼츠, 가로 유튜브 영상 중 원하는 형식을 고르고 사진을 올립니다.</p>
+              <ul class="step-bullets">
+                <li>치킨·인테리어·돈까스·비교 쇼츠 예시 버튼 제공</li>
+                <li>사진 색감 자동 보정 및 세로 화면 자동 맞춤</li>
+                <li>카카오톡·네이버 예약 링크 입력 가능</li>
+              </ul>
+            </div>
+            <img class="step-img" src="../assets/pro_step1.jpg" alt="메이컷 PRO 1단계 내용 입력 화면" loading="lazy" />
+          </article>
+
+          <article class="step-card">
+            <div>
+              <span class="step-num">2단계 · 대본·장면 확인</span>
+              <h3>자동으로 짜인 대본과 성우를 미리 확인</h3>
+              <p>AI가 첫 문장 3가지와 장면별 자막·대사를 먼저 보여줍니다. 마음에 들지 않는 문장만 고치고 성우 목소리를 들어본 뒤 넘어갑니다.</p>
+              <ul class="step-bullets">
+                <li>영상 만들기 전 9:16 화면 미리보기 지원</li>
+                <li>한국어 남·여 아나운서 성우 무료 내장</li>
+                <li>썸네일에 들어갈 제목 문구도 한 번에 수정</li>
+              </ul>
+            </div>
+            <img class="step-img" src="../assets/pro_step2.jpg" alt="메이컷 PRO 2단계 대본과 장면 확인 화면" loading="lazy" />
+          </article>
+
+          <article class="step-card">
+            <div>
+              <span class="step-num">3단계 · 영상 완성</span>
+              <h3>영상·썸네일·상담페이지 한 번에 저장</h3>
+              <p>버튼을 누르면 완성 영상, 전용 썸네일, 바로 복사해 올릴 제목·설명, 그리고 손님이 바로 예약하는 모바일 페이지가 한 폴더에 저장됩니다.</p>
+              <ul class="step-bullets">
+                <li>업로드 전 화면·음량·화질 깨짐 자동 검수</li>
+                <li>완성된 파일은 본인 PC 폴더에 영구 보관</li>
+                <li>인스타·유튜브·네이버 클립 상업 업로드 가능</li>
+              </ul>
+            </div>
+            <div class="step-pair">
+              <img class="step-img" src="../assets/pro_step3.jpg" alt="메이컷 PRO 3단계 완성 화면" loading="lazy" />
+              <img class="step-img" src="../assets/pro_mobile_page.jpg" alt="자동 생성된 모바일 예약 상담 페이지" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & API TRANSPARENCY -->
+    <section id="guarantee" class="bg-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">결제 전 가장 걱정되는 부분부터 투명하게</div>
+          <h2>설치·API 키·환불 걱정을 먼저 없애고 시작합니다</h2>
+          <p class="sec-sub">컴퓨터가 익숙하지 않으셔도 막히지 않도록 실제 조건을 숨기지 않고 그대로 안내합니다.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <span class="trust-tag">실행 보장 · 100% 환불</span>
+            <h3>안 켜지면 끝까지 잡아드리고, 안 되면 환불합니다</h3>
+            <p>
+              윈도우와 맥 모두 더블클릭으로 설치되도록 준비했습니다. 혹시 본인 PC에서 실행이 막히면 원격으로 함께 세팅해 드리며,
+              기술 지원 후에도 정상 실행이 불가능한 경우 구매 금액을 100% 환불해 드립니다.
+            </p>
+          </div>
+          <div class="trust-card">
+            <span class="trust-tag">AI 키 투명 안내</span>
+            <h3>무료 구글 AI 키로 기본 기능 전부 사용 가능</h3>
+            <p>
+              본인 구글 계정에서 발급받는 무료 키(카드 등록 불필요)만 넣으면 대본 작성·성우·내 사진 홍보 릴스·숫자 비교 쇼츠·썸네일·상담페이지까지 추가 비용 없이 돌아갑니다.
+              웹툰 그림 자동 생성 기능을 원할 때만 구글 결제 키를 선택 연결하시면 됩니다.
+            </p>
+          </div>
+          <div class="trust-card">
+            <span class="trust-tag">상업적 사용 가능</span>
+            <h3>만든 영상은 매장 홍보에 자유롭게 올리세요</h3>
+            <p>
+              내장된 상업용 무료 폰트(Pretendard)와 사장님 본인의 매장 사진으로 제작되므로 인스타그램 릴스, 유튜브 쇼츠, 네이버 플레이스 홍보에 마음 편히 사용하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">투명한 1회 결제 가격</div>
+          <h2>기능 잠금 없이, 필요한 지원 범위에 맞춰 고르세요</h2>
+          <p class="sec-sub">모든 상품에 메이컷 PRO v2.0 전체 기능이 동일하게 들어 있습니다. 결제 후 크몽/래피드 메시지로 즉시 파일과 가이드를 보내드립니다.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div>
+              <div class="tier-name">STANDARD</div>
+              <div class="tier-title">혼자서 직접 시작하기</div>
+              <div class="tier-price">39,000원</div>
+              <div class="tier-note">1회 결제 · 월 구독료 없음</div>
+              <ul class="tier-list">
+                <li>메이컷 PRO v2.0 전체 기능 영구 소장</li>
+                <li>PC 1대 정품 라이선스 (윈도우 / 맥)</li>
+                <li>영상 · 썸네일 · 모바일 상담페이지 무제한 생성</li>
+                <li>설치 설명서 + 6개월 무료 업데이트</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-outline" href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽에서 구매하기</a>
+              <a class="btn btn-outline" href="https://www.latpeed.com/products/gTWEa" target="_blank" rel="noopener">래피드에서 구매하기</a>
+            </div>
+          </div>
+
+          <div class="price-card featured">
+            <span class="pop-pill">사장님 · 실무자 추천</span>
+            <div>
+              <div class="tier-name">DELUXE</div>
+              <div class="tier-title">원격 첫 세팅까지 한 번에</div>
+              <div class="tier-price">79,000원</div>
+              <div class="tier-note">1회 결제 · 매장 PC + 집 PC 동시 사용</div>
+              <ul class="tier-list">
+                <li>STANDARD 전체 구성 포함</li>
+                <li>PC 2대 영구 라이선스 (매장 + 집)</li>
+                <li><strong>1:1 원격 초기 설치 + 구글 무료 AI 키 세팅 지원</strong></li>
+                <li><strong>내 업종 맞춤 문구 프리셋 1종 세팅</strong></li>
+                <li>1년 무료 업데이트 지원</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-primary" href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽 안전결제로 시작하기</a>
+              <a class="btn btn-dark" href="https://www.latpeed.com/products/gTWEa" target="_blank" rel="noopener">래피드에서 바로 받기</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="tier-name">PREMIUM</div>
+              <div class="tier-title">대행사 · 다매장 · 팀 공용</div>
+              <div class="tier-price">179,000원</div>
+              <div class="tier-note">1회 결제 · 상업 납품 권한 포함</div>
+              <ul class="tier-list">
+                <li>DELUXE 전체 구성 포함</li>
+                <li>PC 5대 영구 라이선스 (팀 공유)</li>
+                <li>브랜드 전용 대본·스타일 프리셋 2종 맞춤</li>
+                <li>외주 납품 상업 사용 권한 + 1년 우선 기술지원</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-outline" href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽에서 구매하기</a>
+              <a class="btn btn-outline" href="https://www.latpeed.com/products/gTWEa" target="_blank" rel="noopener">래피드에서 구매하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">자주 묻는 질문</div>
+          <h2>구매 전 궁금한 점을 미리 확인하세요</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>코딩이나 영상 편집을 전혀 몰라도 쓸 수 있나요?</h3>
+            <p>네. 압축을 풀고 실행 파일을 더블클릭하면 필요한 구성이 자동으로 설치된 뒤 바로 한글 작업 화면이 열립니다. 혼자 설치가 부담스러우시면 DELUXE 원격 세팅으로 첫 영상 완성까지 함께 도와드립니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>정말 매달 추가 비용이 안 나가나요?</h3>
+            <p>프로그램 자체 구독료는 없습니다. 구글 AI 스튜디오 무료 키만 연결하면 대본, 성우, 본인 사진 홍보 릴스, 숫자 비교 쇼츠, 썸네일, 모바일 예약 페이지까지 무료로 제작됩니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>직접 만들기보다 아예 맡기고 싶으면 어떻게 하나요?</h3>
+            <p>매장 사진만 보내주시면 5초 시안을 먼저 보여드리고 마음에 드실 때 결제하는 <a href="https://kmong.com/gig/870245" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">홍보 릴스 제작 대행</a>도 함께 운영하고 있습니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>윈도우 노트북과 맥북 모두 지원하나요?</h3>
+            <p>네. Windows 10/11과 macOS 모두 지원합니다. 사양이 아주 높지 않은 일반 사무용 노트북에서도 실행되며, 영상 저장은 내 컴퓨터 안에서 처리됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section>
+      <div class="container">
+        <div class="bottom-cta">
+          <div>
+            <h2>오늘 찍은 가게 사진으로 첫 릴스를 만들어 보세요</h2>
+            <p>결제 전 궁금한 점은 크몽 문의로 업종만 알려주셔도 바로 답변드립니다.</p>
+          </div>
+          <div class="cta-row" style="margin-bottom:0;">
+            <a class="btn btn-primary" href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽에서 자세히 보기</a>
+            <a class="btn btn-outline" href="https://www.latpeed.com/products/gTWEa" target="_blank" rel="noopener">래피드 바로가기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 MayCut Studio · 메이컷 스튜디오</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="../index.html">스튜디오 메인</a>
+        <a href="https://kmong.com/gig/866259" target="_blank" rel="noopener">크몽 PRO 프로그램</a>
+        <a href="https://kmong.com/gig/870245" target="_blank" rel="noopener">크몽 홍보영상 대행</a>
+        <a href="https://www.youtube.com/@MayCutStudio" target="_blank" rel="noopener">유튜브 포트폴리오</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
