@@ -6,12 +6,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>메이컷 스튜디오 | 매장 60fps 릴스 CF · 포토로그 · MayCut PRO v2.1</title>
-  <meta name="description" content="가게 사진 4장으로 만드는 24초 매장 광고 영상(사전 승인 보드 HTML 선제공), 무료 네이버 블로그 웹앱 포토로그, PC 설치형 영상 제작 도구 MayCut PRO v2.1 공식 안내 페이지입니다." />
-  <meta property="og:title" content="메이컷 스튜디오 | 매장 광고 영상 · 포토로그 · MayCut PRO v2.1" />
-  <meta property="og:description" content="본 제작 전 1페이지 사전 승인 보드(HTML)로 오디오·썸네일·컷 시안을 먼저 확인하세요." />
+  <meta name="description" content="부산 전포동 380평형 빈체로 피트니스 33초 시네마틱 쇼츠 대행 샘플, 제작 전 HTML 사전 승인 보드 선제공, 무료 네이버 블로그 웹앱 포토로그, PC 설치형 영상 제작 도구 MayCut PRO v2.1 공식 안내 페이지입니다." />
+  <meta property="og:title" content="메이컷 스튜디오 | 매장 시네마틱 광고 영상 · 포토로그 · MayCut PRO v2.1" />
+  <meta property="og:description" content="맞춤 광고 영상 대행(#870245)부터 무료 사전 승인 보드(HTML) 확인까지 한곳에서 확인하세요." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sswooha-crypto.github.io/maycut-studio/" />
-  <meta property="og:image" content="https://sswooha-crypto.github.io/maycut-studio/assets/pf_americano.jpg" />
+  <meta property="og:image" content="https://sswooha-crypto.github.io/maycut-studio/assets/ep60_vincero_thumb.jpg" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" />
@@ -124,17 +124,28 @@
     .sample-card strong { font-size: 17px; }
     .sample-card span { font-size: 13.5px; color: var(--muted); }
     .sample-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
+    .showreel-card {
+      background: linear-gradient(135deg, rgba(217,43,43,0.12), rgba(21,23,30,0.96) 55%);
+      border: 1px solid rgba(228,192,118,0.45);
+      border-radius: 20px; padding: 26px;
+      display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center;
+    }
+    .showreel-thumb {
+      width: 100%; max-width: 240px; aspect-ratio: 9 / 16; object-fit: cover;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); display: block; margin: 0 auto;
+    }
+    .showreel-meta { display: flex; flex-direction: column; gap: 12px; }
+    .showreel-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .board-banner, .showreel-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 28px; }
+    }
     footer {
       margin-top: 40px; border-top: 1px solid var(--border); padding: 28px 0 44px;
       font-size: 13px; color: var(--muted);
     }
     .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    @media (max-width: 860px) {
-      .grid-3, .grid-2, .board-banner { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .hero { padding: 44px 0 28px; }
-    }
   </style>
 </head>
 <body>
@@ -166,6 +177,40 @@
         <a class="btn btn-gold" href="./demos/forno_rosso_approval_board.html" target="_blank" rel="noopener noreferrer">사전 승인 보드 실제 체험</a>
         <a class="btn btn-green" href="https://photolog-app.pages.dev" target="_blank" rel="noopener noreferrer">포토로그 무료 웹앱 열기 (0원)</a>
         <a class="btn btn-ghost" href="https://kmong.com/gig/870245" target="_blank" rel="noopener noreferrer">크몽 #870245 보기</a>
+      </div>
+    </section>
+
+    <section id="showreel" style="padding-top:8px;">
+      <div class="sec-head">
+        <div class="sec-label">Featured Showreel · Ep #60</div>
+        <h2>최신 대표 쇼릴 · 부산 전포동 380평형 빈체로 피트니스</h2>
+        <p class="sec-sub">맞춤 외주 대행(#870245) 전용 시네마틱 쇼츠 샘플입니다.</p>
+      </div>
+      <div class="showreel-card">
+        <a href="https://www.youtube.com/shorts/jP4TBNypLY8" target="_blank" rel="noopener noreferrer" aria-label="빈체로 피트니스 33초 시네마틱 쇼츠 재생">
+          <img class="showreel-thumb" src="./assets/ep60_vincero_thumb.jpg" alt="부산 전포동 380평형 헬스장 3시간 무료 주차 빈체로 피트니스 썸네일" />
+        </a>
+        <div class="showreel-meta">
+          <span class="tag">외주 대행(#870245) 대표 샘플 · 33초 60fps</span>
+          <h3 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-0.025em;">380평형 개방감과 3시간 무료 주차, 첫 3초부터 압도합니다</h3>
+          <p style="margin:0;color:#DCDEE4;font-size:15px;">
+            헬스장·필라테스·병원·인테리어처럼 공간 스케일과 브랜드 인상이 중요한 업종을 위해
+            시네마틱 영상 연출, 60fps 모션 자막, 전용 음원 및 성우 믹싱까지 한 번에 제작한 포트폴리오입니다.
+          </p>
+          <ul class="feat-list">
+            <li>핵심 강점 2가지(380평형 · 3시간 무료 주차) 즉시 시각화</li>
+            <li>제작 전 사전 승인 보드(HTML) 무료 선제공 후 본 제작</li>
+            <li>실제 매장 사진·영상 기반 맞춤 제작도 동일 진행 가능</li>
+          </ul>
+          <div class="cta-row" style="margin-top:6px;">
+            <a class="btn btn-gold" href="https://www.youtube.com/shorts/jP4TBNypLY8" target="_blank" rel="noopener noreferrer">유튜브 쇼츠 바로 보기</a>
+            <a class="btn btn-ghost" href="https://kmong.com/gig/870245" target="_blank" rel="noopener noreferrer">크몽 #870245 제작 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_lxacxmX/chat" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
+          </div>
+          <div class="showreel-note">
+            ※ 연출된 브랜드 이미지가 포함되어 있으며, 실제 공간 및 주차 조건은 매장 방문 확인 기준입니다. 본 시네마틱 연출 샘플은 맞춤 외주 대행(#870245) 전용이며, PC 설치형 프로그램(MayCut PRO v2.1) 자동 생성 기능과는 별도입니다.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -247,8 +292,8 @@
     <section id="samples">
       <div class="sec-head">
         <div class="sec-label">Recent Works</div>
-        <h2>최근 제작 샘플 (가상 브랜드 · 100% 로컬 공정)</h2>
-        <p class="sec-sub">아래 영상은 자체 제작 샘플이며 매출이나 조회수 상승을 보장하지 않습니다.</p>
+        <h2>최근 제작 샘플</h2>
+        <p class="sec-sub">아래 영상은 자체 포트폴리오 샘플이며 매출이나 조회수 상승을 보장하지 않습니다.</p>
       </div>
       <div class="grid-2">
         <div class="sample-card">
